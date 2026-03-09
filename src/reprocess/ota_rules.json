@@ -1,0 +1,21 @@
+{
+  "processed_marker": "[AUTO:",
+  "ota_rules": [
+    {
+      "id": "agoda",
+      "account_name_keywords": ["아고다", "Agoda"],
+      "account_id": "00025431",
+      "remark_vcc": true,
+      "remark_format": "{amount} VCC / RO\n{card_number} {expiry}",
+      "clear_mobile_email": false,
+      "clear_caller_tel": false
+    },
+    {
+      "id": "ota_remove_pii",
+      "account_name_keywords": ["예시OTA"],
+      "remark_vcc": false,
+      "clear_mobile_email": true,
+      "clear_caller_tel": true
+    }
+  ]
+}
