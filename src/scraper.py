@@ -134,6 +134,8 @@ def _go_to_lead_time_page(driver: webdriver.Chrome, wait: WebDriverWait):
     # iframe 진입 후 요소 대기
     _enter_iframe(driver)
     try:
+        # 화면 로딩 여부는 기존 예약일자 From 필드로 확인만 하고,
+        # 실제 조회는 아래 _collect_month 에서 Sales Date 필드를 사용한다.
         WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.ID, "frmS_startRsvnDate"))
         )
@@ -207,15 +209,15 @@ def _collect_month(driver: webdriver.Chrome, wait: WebDriverWait, dt: datetime):
     # iframe 안으로 재진입 (매 월)
     _enter_iframe(driver)
 
-    # 1. Rsvn Date 라디오버튼 선택
-    rsvn_radio = wait.until(EC.presence_of_element_located((By.ID, "frmS_DateType_1")))
-    driver.execute_script("arguments[0].click();", rsvn_radio)
+    # 1. Sales Date 라디오버튼 선택
+    sales_radio = wait.until(EC.presence_of_element_located((By.ID, "frmS_DateType_2")))
+    driver.execute_script("arguments[0].click();", sales_radio)
 
-    # 2. 시작날짜 입력
-    _set_date_input(driver, "frmS_startRsvnDate", first_day)
+    # 2. 시작날짜 입력 (Sales Date From)
+    _set_date_input(driver, "frmS_startSalesDate", first_day)
 
-    # 3. 종료날짜 입력
-    _set_date_input(driver, "frmS_endRsvnDate", last_day)
+    # 3. 종료날짜 입력 (Sales Date To)
+    _set_date_input(driver, "frmS_endSalesDate", last_day)
 
     # 4. Market Type FIT 라디오버튼 선택
     fit_radio = wait.until(EC.presence_of_element_located((By.ID, "frmS_OptionRadio_1")))
